@@ -2,7 +2,7 @@
 
 <a name="russian"></a>
 
-**Русский** · [English](#english)
+**Русский** · [English](#english) · Автор — [Dugoiza](https://github.com/Dugoiza)
 
 Я годами не разбирал свою почту. Подписки, спам, квитанции об оплате и простая лень мешали мне понять, что к чему. А может, всё дело было в СДВГ.
 
@@ -22,7 +22,7 @@
 
 [![Открыть видео. В разрезе архива видна связь между семинаром 2022 года и предложением 2026 года](docs/atlas.png)](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.0/walkthrough.mp4)
 
-[Смотреть короткое видео](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.0/walkthrough.mp4) · [Скачать скилл для Codex](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.0/inbox-autopsy-v8.1.zip)
+[Смотреть короткое видео](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.0/walkthrough.mp4) · [Скачать скилл для Codex](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.1/inbox-autopsy-v8.1.1.zip)
 
 ### Как из семинара вырос проект
 
@@ -32,7 +32,7 @@
 
 ## Разобрать свой архив
 
-Скачайте [ZIP со скиллом](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.0/inbox-autopsy-v8.1.zip) и распакуйте его так, чтобы получился файл `~/.codex/skills/inbox-autopsy/SKILL.md`. Откройте новый чат в Codex. Вызовите `$inbox-autopsy` и укажите путь к разрешённому экспорту почты. Например, «Найди, как из наших семинаров выросли проекты. Покажи связанные письма за разные годы и укажи, чем подтверждается связь».
+Скачайте [ZIP со скиллом](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.1/inbox-autopsy-v8.1.1.zip) и распакуйте его так, чтобы получился файл `~/.codex/skills/inbox-autopsy/SKILL.md`. Откройте новый чат в Codex. Вызовите `$inbox-autopsy` и укажите путь к разрешённому экспорту почты. Например, «Найди, как из наших семинаров выросли проекты. Покажи связанные письма за разные годы и укажи, чем подтверждается связь».
 
 Для самостоятельного запуска из папки скилла используйте Python 3.10+ с SQLite FTS5.
 
@@ -139,11 +139,11 @@ python tests/walkthrough.py
 
 ## English
 
-[Русский](#russian) · **English**
+[Русский](#russian) · **English** · By [Dugoiza](https://github.com/Dugoiza)
 
 **Inbox Autopsy** is a Codex skill that turns your email archive into an interactive geological cross-section. Each layer is a message. Follow a connection across years, then open the original emails to see how the story unfolded.
 
-[Watch the 32-second demo](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.0/walkthrough.mp4) · [Download the Codex skill](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.0/inbox-autopsy-v8.1.zip)
+[Watch the 32-second demo](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.0/walkthrough.mp4) · [Download the Codex skill](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.1/inbox-autopsy-v8.1.1.zip)
 
 ### How it started
 
@@ -169,7 +169,7 @@ Open the connections under **Four years later**. In the Russian-language video, 
 
 ### Explore your archive
 
-[Download the ZIP](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.0/inbox-autopsy-v8.1.zip) and extract it so the skill file is at `~/.codex/skills/inbox-autopsy/SKILL.md`. Open a new Codex chat, invoke `$inbox-autopsy` and point it to a mail export you have permission to use. Try asking, “Which of our workshops led to projects? Show me messages from different years and the evidence connecting them.”
+[Download the ZIP](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.1/inbox-autopsy-v8.1.1.zip) and extract it so the skill file is at `~/.codex/skills/inbox-autopsy/SKILL.md`. Open a new Codex chat, invoke `$inbox-autopsy` and point it to a mail export you have permission to use. Try asking, “Which of our workshops led to projects? Show me messages from different years and the evidence connecting them.”
 
 To run the tool yourself, open the skill directory and use Python 3.10 or later with SQLite FTS5.
 
