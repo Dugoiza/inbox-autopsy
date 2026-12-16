@@ -170,7 +170,7 @@ function quartzFrame(s){
     opening:state.searchHits||!state.cut?0:clamp(pull.x)};
 }
 function initQuartz(base){
-  const materials=el("mineral-textures").textContent,small=innerWidth<=760;
+  const materials=el("mineral-textures").textContent,small=innerWidth<=760||!!DATA.showcase;
   function reveal(canvas,driver){
     if(!base.isConnected){driver.destroy();return}
     canvas.dataset.engine="webgl2";

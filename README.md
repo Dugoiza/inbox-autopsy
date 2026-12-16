@@ -4,6 +4,10 @@
 
 **Русский** · [English](#english) · Автор — [Dugoiza](https://github.com/Dugoiza)
 
+[**Открыть разрез почты**](https://dugoiza.github.io/inbox-autopsy/ru/) · [**Try the English demo**](https://dugoiza.github.io/inbox-autopsy/)
+
+Каждый слой — одно письмо. Внутри 568 вымышленных писем и история длиной в четыре года. Откройте два письма и проверьте связь без установки и доступа к своей почте.
+
 Я годами не разбирал свою почту. Подписки, спам, квитанции об оплате и простая лень мешали мне понять, что к чему. А может, всё дело было в СДВГ.
 
 Однажды я увидел красивый камень. Когда я его расколол, внутри оказались удивительные слои. В них миллионы лет жизни нашей планеты.
@@ -20,7 +24,7 @@
 
 ## Как это выглядит
 
-[![Открыть видео. В разрезе архива видна связь между семинаром 2022 года и предложением 2026 года](docs/atlas.png)](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.0/walkthrough.mp4)
+[![Открыть разрез архива. Связь между семинаром 2022 года и предложением 2026 года](docs/atlas.png)](https://dugoiza.github.io/inbox-autopsy/ru/)
 
 [Смотреть короткое видео](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.0/walkthrough.mp4) · [Скачать скилл для Codex](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.1/inbox-autopsy-v8.1.1.zip)
 
@@ -28,7 +32,7 @@
 
 В демо все письма вымышлены. **9 декабря 2026 года** Krypton Lab предлагает совместный проект. Откуда они о вас узнали?
 
-Нажмите **«Почему связаны»** у находки «Спустя четыре года». Линия ведёт к письму от **14 мая 2022 года**. Тогда вы провели семинар. Позже Игорь передал его материалы в Krypton Lab. Теперь можно открыть оба письма и проверить, что именно в них сказано.
+Нажмите **«Почему связаны»** у находки «Спустя четыре года». Линия ведёт к письму от **14 мая 2022 года**. В нём предлагают организовать открытый семинар. Позже Игорь передал его материалы в Krypton Lab. Теперь можно открыть оба письма и проверить, что именно в них сказано.
 
 ## Разобрать свой архив
 
@@ -116,6 +120,8 @@ python scripts/query_archive.py --db output/v7/demo/index.sqlite --fts "AZIMUT O
 
 ## Проверка проекта
 
+Отдельную веб-версию можно собрать командой `python tools/build_demo.py` и проверить командой `python tests/public_demo.py`. Для сборки понадобится Pillow, для проверки — Playwright и Microsoft Edge. Сборщик принимает только встроенный вымышленный архив. Онлайн-демо не содержит моделей перевода, а оригиналы писем остаются на исходном языке.
+
 ```sh
 python -m unittest discover -s tests -v
 ```
@@ -141,6 +147,8 @@ python tests/walkthrough.py
 
 [Русский](#russian) · **English** · By [Dugoiza](https://github.com/Dugoiza)
 
+[**Explore 568 fictional emails in your browser**](https://dugoiza.github.io/inbox-autopsy/) · No installation or inbox access required.
+
 **Inbox Autopsy** is a Codex skill that turns your email archive into an interactive geological cross-section. Each layer is a message. Follow a connection across years, then open the original emails to see how the story unfolded.
 
 [Watch the 32-second demo](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.0/walkthrough.mp4) · [Download the Codex skill](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.1/inbox-autopsy-v8.1.1.zip)
@@ -165,7 +173,7 @@ Seriously, though, what surprised me most was how the messages fit together. You
 
 All the emails in the demo are fictional. On **December 9, 2026**, Krypton Lab invites you to work on a project together. How did they hear about you?
 
-Open the connections under **Four years later**. In the Russian-language video, the button reads **«Почему связаны»**. Follow the line back to **May 14, 2022**, when you ran a workshop. Igor later shared the workshop materials with Krypton Lab. Open both messages to see what each one actually says.
+Open the connections under **Four years later**. In the Russian-language video, the button reads **«Почему связаны»**. Follow the line back to **May 14, 2022**, when someone proposed a workshop. Igor later shared the workshop materials with Krypton Lab. Open both messages to see what each one actually says.
 
 ### Explore your archive
 
@@ -258,6 +266,8 @@ python scripts/query_archive.py --db output/v7/demo/index.sqlite --fts "AZIMUT O
 The [pilot guide in Russian](PILOT.md) describes setup, a joint review of outstanding commitments and how to measure the value of the review by tracking actions taken. The code is available under the [MIT License](LICENSE).
 
 ### Run the tests
+
+Build the standalone web demo with `python tools/build_demo.py` and test it with `python tests/public_demo.py`. The build needs Pillow and accepts only the bundled fictional mailbox. Browser tests use Playwright and Microsoft Edge. The web demo omits the translation models and preserves the original language of the messages.
 
 ```sh
 python -m unittest discover -s tests -v

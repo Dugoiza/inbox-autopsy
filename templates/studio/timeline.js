@@ -179,7 +179,7 @@ function story(){
     el("eyebrow").textContent=state.periodMode?new Date(times[i]).toLocaleDateString(studioLanguage(),
       {timeZone:"UTC",year:"numeric",month:state.level?"long":undefined,day:state.level===2?"numeric":undefined}):"Выделено";
     el("headline").dataset.length="short";
-    el("headline").textContent=fmt(size)+" "+noun(size);
+    el("headline").textContent=fmt(size)+" "+studioT(noun(size));
     const ids=[...state.selection];
     el("replies").textContent="";
     const dateOf=j=>new Date(times[j]).toLocaleDateString(studioLanguage(),{timeZone:"UTC"});

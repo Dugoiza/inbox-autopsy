@@ -201,6 +201,13 @@ const MailReader = (() => {
       if(run)run();
     }
     if(!text){element(box,"p","dr-meta","В архиве нет текста письма.");return}
+    if(DATA.showcase){
+      element(box,"small","mr-caption",label);
+      const original=element(box,"div","mr-text expanded");
+      original.dir="auto";
+      original.textContent=text;
+      return;
+    }
     const row=element(box,"div","mr-tools");
     const source=picker(row,"Язык письма",guess(text+" "+r.subject)||briefSource(text.slice(0,360)),true);
     element(row,"span","mr-arrow","→").setAttribute("aria-hidden","true");

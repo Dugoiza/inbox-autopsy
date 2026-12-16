@@ -53,7 +53,7 @@ def language_files(directory):
     return "\n".join(fragments)
 
 
-def reader_payload(payload, database: Path, root: Path):
+def reader_payload(payload, database: Path, root: Path, *, include_translation=True):
     if payload.get("anonymous") or not payload.get("stratigraphy", {}).get("letters"):
         return ""
     archive = payload["stratigraphy"]
@@ -76,5 +76,6 @@ def reader_payload(payload, database: Path, root: Path):
                         block.append(row[2])
                 packed = json.dumps(block, ensure_ascii=False, separators=(",", ":")).encode("utf8")
                 fragments.append(_data(f"mail-{start//64}", gzip.compress(packed, compresslevel=2, mtime=0)))
-    fragments.append(language_files(root / "translation"))
+    if include_translation:
+        fragments.append(language_files(root / "translation"))
     return "\n".join(fragments)

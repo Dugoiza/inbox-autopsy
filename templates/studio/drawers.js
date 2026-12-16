@@ -164,7 +164,7 @@ const showDrawer = (() => {
     button(p,'Как читать архив',()=>go('help'));
     button(p,'Находки',()=>go('findings'));
 
-    if(!DATA.anonymous){
+    if(!DATA.anonymous&&!DATA.showcase){
       add(p,'p','«Скрыть личное» меняет только экран. В отдельной копии сохраняются дни, категории и связи между письмами.');
       button(p,'Сохранить обезличенную копию',saveAnonymous,'dr-action');
     }
@@ -319,7 +319,7 @@ const showDrawer = (() => {
     const ids=[...new Set((f.evidence||[]).map(e=>e.index).filter(valid))];
     if(ids.length){
       if(ids.every(i=>Number.isFinite(times[i])))button(p,ids.length===1?'Извлечь письмо':'Извлечь письма',()=>{selectMail(ids);closeDrawer()},'dr-action dr-primary');
-      if(!hidden())button(p,'Задание для ИИ',()=>go('task',ids),'dr-action');
+      if(!hidden()&&!DATA.showcase)button(p,'Задание для ИИ',()=>go('task',ids),'dr-action');
     }
     add(p,'h3','Письма-основания');
     (f.evidence||[]).forEach(e=>{
@@ -341,6 +341,7 @@ const showDrawer = (() => {
         add(p,'small',studioT('Кратко'),'mr-caption');
         add(p,'p',review.summary,'dr-summary').dataset.original='';
         add(p,'blockquote',review.quote,'dr-proof').dataset.original='';
+        if(review.translatedQuote)add(p,'p',review.translatedQuote,'dr-translation').dataset.original='';
         if(review.action){add(p,'h3','Следующий шаг');add(p,'p',review.action).dataset.original=''}
         if(review.links?.length)button(p,'Почему письма связаны',()=>go('relations',id),'dr-action');
       }
@@ -351,7 +352,7 @@ const showDrawer = (() => {
         }} catch { add(p,'p','Ссылка на оригинал недоступна.'); }
       }
     }
-    if(!hidden())button(p,'Задание для ИИ',()=>go('task',[id]),'dr-action dr-primary');
+    if(!hidden()&&!DATA.showcase)button(p,'Задание для ИИ',()=>go('task',[id]),'dr-action dr-primary');
     const fs=(DATA.findings||[]).filter(f=>f.evidence?.some(e=>e.index===id));
     if(fs.length){add(p,'h3','Связанные находки');fs.forEach(f=>button(p,title(f),()=>go('finding',f)));}
     if(related(id).length)button(p,'Все связи · '+related(id).length,()=>go('relations',id),'dr-action');
@@ -434,7 +435,7 @@ const showDrawer = (() => {
         }
       }
       pendingSearch=setTimeout(scan,0);
-      if(!hidden()&&q){
+      if(!hidden()&&q&&!DATA.showcase){
         const deep=add(results,'div',null,'dr-fts');
         add(deep,'h3','Поиск по полному тексту');
         add(deep,'p','Команда для локального агента с доступом к SQLite.');
@@ -530,16 +531,21 @@ const showDrawer = (() => {
         add(body,'p',linkDate(arg)+' · '+(letter(arg).subject||'Без темы'),'dr-meta');
         const source=reviewFor(arg)?.quote||letter(arg).snippet;
         if(source)add(body,'blockquote',source).dataset.original='';
+        const translation=reviewFor(arg)?.translatedQuote;
+        if(translation)add(body,'p',translation,'dr-translation').dataset.original='';
         button(body,'Открыть письмо',()=>go('letter',arg),'dr-action');
-        for(const rel of [...list].sort((a,b)=>times[a.id]-times[b.id])){
+        const priority=id=>DATA.showcase&&relationProof(arg,id)?1:0;
+        for(const rel of [...list].sort((a,b)=>priority(b.id)-priority(a.id)||times[a.id]-times[b.id])){
           const r=letter(rel.id);
           const proof=relationProof(arg,rel.id);
           const topic=rel.topic===proof?.reason?'':rel.topic;
           const link=button(body,r.subject||'Без темы',()=>followLink(rel.id),'dr-row',
-            [reason(rel,arg),linkDate(rel.id),topic].filter(Boolean).join(' · '));
+            [studioT(reason(rel,arg)),linkDate(rel.id),topic].filter(Boolean).join(' · '));
           if(proof?.reason)add(link,'small',proof.reason,'dr-reason').dataset.original='';
           const quote=proof?.quote||r.snippet;
           if(quote)add(link,'small',quote,'dr-compare').dataset.original='';
+          const translated=reviewFor(rel.id)?.translatedQuote;
+          if(translated&&quote===reviewFor(rel.id).quote)add(link,'small',translated,'dr-translation').dataset.original='';
           letterMarks(link,r);
         }
         if(list.length)button(body,'Извлечь вместе',()=>{selectMail([arg,...list.map(r=>r.id)],arg);closeDrawer()},'dr-action dr-primary');

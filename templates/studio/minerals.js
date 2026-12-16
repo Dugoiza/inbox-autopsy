@@ -30,7 +30,7 @@ const Minerals = (() => {
   const baseProfile=JSON.stringify(DATA.profile||{});
   const storage='inbox-autopsy:minerals:v7:'+count+':'+(archiveHash>>>0).toString(16);
   let profile=normalized(DATA.anonymous?{}:DATA.profile||{});
-  if(!DATA.anonymous)try{
+  if(!DATA.anonymous&&!DATA.showcase)try{
     const saved=localStorage.getItem(storage);
     if(saved){const record=JSON.parse(saved);if(record.base===baseProfile)profile=normalized(record.profile)}
   }catch{}

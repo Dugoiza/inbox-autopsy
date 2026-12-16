@@ -392,6 +392,7 @@ function initStudioLocale() {
     for (const child of node.childNodes) inspect(child);
   }
   function picker() {
+    if(DATA.showcase)return;
     const desk = document.getElementById('drawer');
     if (!['archive','help'].includes(desk.dataset.mode) || !desk.querySelector('.dr-body') || document.getElementById('studio-language')) return;
     const line=document.createElement('label');
