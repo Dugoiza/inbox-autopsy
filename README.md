@@ -6,6 +6,8 @@
 
 [**Открыть разрез почты**](https://dugoiza.github.io/inbox-autopsy/ru/) · [**Try the English demo**](https://dugoiza.github.io/inbox-autopsy/)
 
+Скилл для ИИ-агентов, которые могут читать разрешённые локальные файлы и запускать Python. Можно пользоваться и без ИИ, из командной строки.
+
 Каждый слой — одно письмо. Внутри 568 вымышленных писем и история длиной в четыре года. Откройте два письма и проверьте связь без установки и доступа к своей почте.
 
 Я годами не разбирал свою почту. Подписки, спам, квитанции об оплате и простая лень мешали мне понять, что к чему. А может, всё дело было в СДВГ.
@@ -24,9 +26,11 @@
 
 ## Как это выглядит
 
-[![Открыть разрез архива. Связь между семинаром 2022 года и предложением 2026 года](docs/atlas.png)](https://dugoiza.github.io/inbox-autopsy/ru/)
+[![Открыть разрез архива. Связь между семинаром 2022 года и предложением 2026 года](docs/windows-local-reader.png)](https://dugoiza.github.io/inbox-autopsy/ru/)
 
-[Смотреть короткое видео](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.0/walkthrough.mp4) · [Скачать скилл для Codex](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.1/inbox-autopsy-v8.1.1.zip)
+*Кадр из локального запуска в Microsoft Edge на Windows. Все 568 писем в демонстрации вымышлены.*
+
+[Смотреть короткое видео](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.0/walkthrough.mp4) · [Скачать скилл для ИИ-агентов](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.1/inbox-autopsy-v8.1.1.zip)
 
 ### Как из семинара вырос проект
 
@@ -36,7 +40,9 @@
 
 ## Разобрать свой архив
 
-Скачайте [ZIP со скиллом](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.1/inbox-autopsy-v8.1.1.zip) и распакуйте его так, чтобы получился файл `~/.codex/skills/inbox-autopsy/SKILL.md`. Откройте новый чат в Codex. Вызовите `$inbox-autopsy` и укажите путь к разрешённому экспорту почты. Например, «Найди, как из наших семинаров выросли проекты. Покажи связанные письма за разные годы и укажи, чем подтверждается связь».
+Скачайте [ZIP со скиллом](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.1/inbox-autopsy-v8.1.1.zip) и распакуйте его в отдельную папку. Дайте вашему ИИ-агенту прочитать `SKILL.md`, укажите путь к разрешённому экспорту MBOX и отдельную приватную папку для результата. Агенту нужны права только на чтение выбранного архива и запуск локального Python; обычный чат без этих возможностей может дать инструкции, но не обработает файл сам.
+
+Если ваш агент умеет устанавливать скиллы, используйте его собственный способ установки. Например, в Codex можно установить папку в `~/.codex/skills/` и вызвать `$inbox-autopsy`. В других агентах используйте `SKILL.md` как инструкцию для задачи.
 
 Для самостоятельного запуска из папки скилла используйте Python 3.10+ с SQLite FTS5.
 
@@ -46,7 +52,7 @@ python scripts/autopsy.py --path "/path/to/mail.mbox" --workdir "/path/to/privat
 
 Пример запроса для агента
 
-> Используй $inbox-autopsy. В MBOX по указанному пути найди, как менялся проект за разные годы. Сопоставь формулировки и участников, проверь оба письма каждой пары и добавь подтверждённые темы в локальную карту. Приведи даты, ключи и короткие цитаты. Отметь, чего установить нельзя. Ничего не отправляй.
+> Прочитай `SKILL.md` проекта Inbox Autopsy и следуй его инструкции. В MBOX по указанному пути найди, как менялся проект за разные годы. Сопоставь формулировки и участников, проверь оба письма каждой пары и добавь подтверждённые темы в локальную карту. Приведи даты, ключи и короткие цитаты. Отметь, чего установить нельзя. Ничего не отправляй.
 
 Новые письма расположены выше старых. Нажмите диапазон лет вверху, чтобы открыть любой год, в том числе отсутствующий на шкале. В плотном участке разреза увеличивается выбранное письмо и до двух соседей с каждой стороны. Номер между стрелками показывает положение письма в выбранном периоде. Нажмите его, чтобы увидеть ближайшие темы, время и отправителей.
 
@@ -149,9 +155,9 @@ python tests/walkthrough.py
 
 [**Explore 568 fictional emails in your browser**](https://dugoiza.github.io/inbox-autopsy/) · No installation or inbox access required.
 
-**Inbox Autopsy** is a Codex skill that turns your email archive into an interactive geological cross-section. Each layer is a message. Follow a connection across years, then open the original emails to see how the story unfolded.
+**Inbox Autopsy** is a skill for AI agents with access to authorized local files and Python. It turns your email archive into an interactive geological cross-section and can also run from the command line without AI. Each layer is a message. Follow a connection across years, then open the original emails to see how the story unfolded.
 
-[Watch the 32-second demo](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.0/walkthrough.mp4) · [Download the Codex skill](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.1/inbox-autopsy-v8.1.1.zip)
+[Watch the 32-second demo](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.0/walkthrough.mp4) · [Download the skill for AI agents](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.1/inbox-autopsy-v8.1.1.zip)
 
 ### How it started
 
@@ -177,7 +183,9 @@ Open the connections under **Four years later**. In the Russian-language video, 
 
 ### Explore your archive
 
-[Download the ZIP](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.1/inbox-autopsy-v8.1.1.zip) and extract it so the skill file is at `~/.codex/skills/inbox-autopsy/SKILL.md`. Open a new Codex chat, invoke `$inbox-autopsy` and point it to a mail export you have permission to use. Try asking, “Which of our workshops led to projects? Show me messages from different years and the evidence connecting them.”
+[Download the ZIP](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.1/inbox-autopsy-v8.1.1.zip) and extract it to a separate folder. Give your AI agent the local `SKILL.md`, the path to an authorized MBOX export, and a private output folder. The agent needs local file and Python access; a chat without those tools cannot run the import itself.
+
+Use your agent's skill installation flow if available. In Codex, for example, put the folder under `~/.codex/skills/` and invoke `$inbox-autopsy`. In other agents, use `SKILL.md` as task instructions.
 
 To run the tool yourself, open the skill directory and use Python 3.10 or later with SQLite FTS5.
 

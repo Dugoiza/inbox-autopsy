@@ -5,6 +5,8 @@ description: Build a private interactive archive from authorized mail. Translate
 
 # Inbox Autopsy
 
+For AI agents with permission to read the selected local archive and run Python. If your host cannot install skills, give it this file as task instructions. Users can also run the command-line tools without an AI agent. Host-specific examples are optional; do not assume all agents have the same capabilities.
+
 Run Python 3.10+ with SQLite FTS5 from the skill directory. Use absolute paths for the supplied export and a fresh private work directory in the user's project. Keep mail and reports out of the installed skill. Reuse the index when reading an existing report.
 
 ## Interpret the request
