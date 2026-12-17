@@ -43,7 +43,13 @@ float terrain(float u,float v){
  float fold=(.021+.21*p)*sin(9.*x+2.2*s+.75)
    +(.012-.16*p)*sin(17.*x-3.8*s+.22)+.005*sin(30.*x+4.*s);
  float taper=sin(3.14159265*clamp(s,0.,1.));
- float q=s+taper*smoothstep(.09,.60,x)*fold;
+ // Keep the visual deformation identical to geometry.js.
+ float z=clamp((x-.267)/(.74-.267),0.,1.), envelope=4.*z*(1.-z);
+ float a1=(s-.29)/.17,a2=(s-.53)/.18,a3=(s-.76)/.155;
+ float folds=envelope*(.087*exp(-a1*a1)*sin(4.3*z+.35)
+    -.067*exp(-a2*a2)*sin(6.6*z+.65)
+    +.049*exp(-a3*a3)*sin(5.1*z-.80));
+ float q=s+taper*(smoothstep(.09,.60,x)*fold+folds);
  float d=(q-band.w)*11.;
  q+=travel*taper*smoothstep(.41,.74,x)*exp(-d*d);
  return q;

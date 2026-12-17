@@ -86,7 +86,13 @@ function terrain(u,v){
   const fold=(.021+.21*p)*Math.sin(9*x+2.2*s+.75)
     +(.012-.16*p)*Math.sin(17*x-3.8*s+.22)+.005*Math.sin(30*x+4*s);
   const taper=Math.sin(Math.PI*clamp(s));
-  let q=s+taper*smooth(.09,.60,x)*fold;
+  // Visual folds, not dates: keep the calendar rail and the cut edge anchored.
+  const z=clamp((x-RAIL)/(FACE-RAIL)), envelope=4*z*(1-z);
+  const a1=(s-.29)/.17,a2=(s-.53)/.18,a3=(s-.76)/.155;
+  const folds=envelope*(.087*Math.exp(-a1*a1)*Math.sin(4.3*z+.35)
+     -.067*Math.exp(-a2*a2)*Math.sin(6.6*z+.65)
+     +.049*Math.exp(-a3*a3)*Math.sin(5.1*z-.80));
+  let q=s+taper*(smooth(.09,.60,x)*fold+folds);
   const [a,b,extra,center]=band;
   const d=(q-center)*11;
   q+=foldTravel*taper*smooth(.41,FACE,x)*Math.exp(-d*d);
