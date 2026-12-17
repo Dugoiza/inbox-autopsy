@@ -162,3 +162,72 @@ function buildFilters(){
     b.onclick=()=>filterBy(i);filters.append(b);
   });
 }
+
+function initFirstLook(){
+  if(DATA.anonymous)return;
+  const dialog=el("first-look");
+  const ru=document.documentElement.lang.toLowerCase().startsWith("ru");
+  const t=(r,e)=>ru?r:e;
+  const presets=[
+    ["money",t("Деньги","Money"),t("Счета, возвраты, задержки","Invoices, refunds, delays"),t("Найди счета, возвраты и возможные упущенные деньги. Отличай начисление от фактической оплаты.","Find invoices, refunds and possible missed money. Distinguish bills from actual payments.")],
+    ["synchronicity",t("Люди","People"),t("Друзья, коллеги, забытые разговоры","Friends, colleagues, forgotten conversations"),t("Найди важные разговоры, которые продолжались в разных ветках. Не выдавай общую тему за подтверждённую связь.","Find important conversations that continued across different threads. Do not equate a shared topic with a verified link.")],
+    ["knowledge",t("Проекты","Projects"),t("Решения и продолжения","Decisions and follow-ups"),t("Найди решения, обещания и продолжения проектов в разные годы.","Find decisions, commitments and follow-ups on projects across years.")],
+    ["",t("Важное без ответа","Important and unanswered"),t("Просьбы, обещания, сроки","Requests, promises, due dates"),t("Найди важные просьбы и обязательства, у которых не видно продолжения. Укажи пределы проверенного архива.","Find important requests or commitments with no visible follow-up. State which archive and dates were checked.")],
+    ["",t("Предложи варианты","Suggest a starting point"),t("Покажи до трёх направлений","Show up to three ideas"),t("Предложи до трёх интересных направлений, опираясь на доступный архив. Объясни, почему стоит начать с них, и отметь предположения.","Suggest up to three interesting lines of inquiry from the authorized archive. Explain why they matter and flag guesses.")]
+  ];
+  el("setup-kicker").textContent=t("Археология знаний","Inbox Autopsy");
+  el("setup-title").textContent=t("Что вы хотите найти в почте?","What would you like to find in your email?");
+  el("setup-intro").textContent=t("Выберите, с чего начать. Позже это можно изменить.","Choose a starting point. You can change it later.");
+  el("setup-skip").textContent=t("Пропустить","Skip");
+  el("setup-continue").textContent=t("Открыть архив","Open archive");
+  el("setup-copy").textContent=t("Запрос для ИИ","Prompt for your AI");
+  el("setup-copy-label").textContent=t("Скопируйте запрос агенту, который работает с вашим архивом.","Copy this prompt to the agent working with your archive.");
+  const parts=Minerals.profile();
+  const id0=(archive.letters?.[0]?.[0]||"").concat(String(times[0]||""),":",String(count));
+  let key="inbox-autopsy:first-look:";
+  for(let i=0,h=2166136261;i<id0.length;i++){h=Math.imul(h^id0.charCodeAt(i),16777619);if(i+1===id0.length)key+=(h>>>0).toString(16)}
+  let seen=false;
+  if(!DATA.showcase)try{seen=localStorage.getItem(key)==="1"}catch{}
+  let active=-1;
+  const buttons=presets.map((x,i)=>{
+    const b=document.createElement("button"),strong=document.createElement("strong"),small=document.createElement("small");
+    b.type="button";b.setAttribute("aria-pressed","false");
+    strong.textContent=x[1];small.textContent=x[2];b.append(strong,small);el("setup-cards").append(b);
+    b.onclick=()=>{
+      active=i;buttons.forEach((v,j)=>v.setAttribute("aria-pressed",String(i===j)));el("setup-result").hidden=true;el("setup-copy").disabled=false;
+      const hint=el("setup-suggestion");hint.hidden=i!==4;
+      if(i===4){
+        const themes=presets.slice(0,3).map(p=>({p,n:(DATA.findings||[]).filter(f=>f.vein===p[0]).length})).filter(v=>v.n).sort((a,b)=>b.n-a.n);
+        hint.textContent=themes.length?t("В готовых находках уже есть: ","In the existing findings: ")+themes.map(v=>v.p[1]+" ("+v.n+")").join(", ")+".":t("Для первого поиска можно выбрать человека, старый проект или неоплаченный счёт.","For a first search, try a person, an old project or an unpaid invoice.");
+      }
+    };
+    return b;
+  });
+  el("setup-copy").disabled=true;
+  const remember=()=>{if(!DATA.showcase)try{localStorage.setItem(key,"1")}catch{}};
+  el("setup-skip").onclick=()=>{remember();dialog.close()};
+  dialog.addEventListener("cancel",remember);
+  el("setup-continue").onclick=()=>{
+    remember();dialog.close();
+    if(active<0)return;
+    const mode=modes.indexOf(presets[active][0]);
+    if(mode>0&&state.filter!==mode)filterBy(mode);
+    else if(mode<0)openDrawer("findings");
+  };
+  el("setup-copy").onclick=async()=>{
+    if(active<0)return;
+    const instruction=presets[active][3]+t(" Для каждой находки дай дату и ссылку на письмо, если она доступна."," For each finding give the date and a message link if available.");
+    const box=el("setup-task");box.value=instruction;el("setup-result").hidden=false;box.focus();box.select();
+    try{await navigator.clipboard.writeText(instruction)}catch{}
+  };
+  const again=document.createElement("button");
+  again.type="button";again.className="dr-action";again.textContent=t("Выбрать направление","Choose what to look for");
+  again.onclick=()=>{if(!state.private&&!dialog.open)dialog.showModal()};
+  const observer=new MutationObserver(()=>{
+    const drawer=el("drawer"),body=drawer.querySelector(".dr-body");
+    if(drawer.dataset.mode==="help"&&body&&!body.contains(again)&&!state.private)body.append(again);
+  });
+  observer.observe(el("drawer"),{childList:true});
+  if(!state.private&&!seen&&!parts?.request&&count>0&&!DATA.showcase&&archive.coverage.source!=="demo")dialog.showModal();
+  else if(DATA.showcase&&new URLSearchParams(location.search).get("setup")==="1")dialog.showModal();
+}

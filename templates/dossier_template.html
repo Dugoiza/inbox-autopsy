@@ -5,7 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; worker-src blob:; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Археология знаний</title>
-<style>__CSS__</style>
+<style>__CSS__
+#first-look{border:1px solid #534a42;color:#efebe6;background:#141719;width:min(760px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border-radius:22px;padding:clamp(18px,4vw,36px);box-shadow:0 40px 110px #000b}
+#first-look::backdrop{background:#09090bd4} #first-look h2{margin:8px 0;font-weight:650;font-size:clamp(23px,5vw,36px);line-height:1.12}
+#first-look p{margin:0 0 16px;color:#c4bbb1;font-size:14px;line-height:1.45}
+.setup-kicker{color:#eab97a;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.setup-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#first-look button{font:inherit;text-align:left;color:#f1ece6;padding:11px;border:1px solid #423d37;border-radius:10px;background:#1f2427;cursor:pointer}
+#first-look button:hover,#first-look button:focus-visible,#first-look button[aria-pressed=true]{border-color:#e6b37a;background:#332a23;outline:1px solid #e6b37a}
+.setup-cards strong,.setup-cards small{display:block}.setup-cards small{color:#c4bbb1;margin-top:3px;font-size:12px;line-height:1.35}
+.setup-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.setup-actions button:first-child{background:#e8bc83!important;color:#221c16!important;font-weight:700!important}
+#setup-task{display:block;margin-top:10px;box-sizing:border-box;width:100%;min-height:75px;border-radius:8px;color:#efebe6;background:#0e1011;padding:8px;font:inherit}
+@media(max-width:480px){.setup-cards{gap:5px} #first-look button{padding:9px;min-height:44px}}
+</style>
 </head>
 <body>
 <img hidden id="rock-preview" src="__ROCK_PREVIEW__" alt="">
@@ -68,6 +80,13 @@
     <button id="help" aria-label="Как работать с архивом"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM8 10h.1M12 10h.1M16 10h.1M9 14h6"/></svg>Управление</button>
   </footer>
 </div>
+<dialog id="first-look" aria-labelledby="setup-title">
+  <span class="setup-kicker" id="setup-kicker"></span><h2 id="setup-title"></h2>
+  <p id="setup-intro"></p><div class="setup-cards" id="setup-cards"></div>
+  <p id="setup-suggestion" role="status" hidden></p>
+  <div class="setup-actions"><button type="button" id="setup-continue"></button><button type="button" id="setup-copy"></button><button type="button" id="setup-skip" autofocus></button></div>
+  <div id="setup-result" hidden><label id="setup-copy-label" for="setup-task"></label><textarea id="setup-task" readonly></textarea></div>
+</dialog>
 <aside id="drawer" aria-label="Подробности" hidden></aside>
 <script id="autopsy-payload" type="application/json">__AUTOPSY_JSON_PAYLOAD__</script>
 <script>
@@ -80,6 +99,7 @@ __ENGINE__
 __STUDIO__
 startStudio();
 initStudioLocale();
+initFirstLook();
 })();
 </script>
 <script id="mineral-textures" type="application/json">{"rocks":__ROCK_MAPS__,"shell":__LAMINA__,"specimens":__SPECIMENS__}</script>
