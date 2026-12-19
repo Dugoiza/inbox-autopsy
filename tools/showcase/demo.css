@@ -63,17 +63,9 @@ a:focus-visible,#install button:focus-visible{outline:2px solid #ffe0a0;outline-
 }
 
 #try-skill .install-download{display:none}
-@media(max-width:760px){
-  header:has(#try-skill) #try-skill .install-arrow{display:none}
-  header:has(#try-skill) #try-skill .install-download{display:block;width:19px;height:19px}
-}
-
 #archive .archive-count-compact{display:none}
 @media(max-width:360px){
-  header:has(#try-skill) h1{font-size:16px}
-  header:has(#try-skill) #home{gap:6px;white-space:nowrap}
-  header:has(#try-skill) #home svg{width:20px;height:20px}
   #archive .archive-count-regular{display:none}
   #archive .archive-count-compact{display:inline}
-  #finder input::placeholder{font-size:13px}
+  html:lang(ru) header:has(#try-skill) #date-picker{left:calc(var(--pad) + 115px)}
 }
