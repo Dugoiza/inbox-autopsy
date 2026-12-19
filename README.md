@@ -4,6 +4,10 @@
 
 **English** · [Русский](#russian) · By [Dugoiza](https://github.com/Dugoiza)
 
+[![Inbox Autopsy on desktop in Cream: a geological cross-section linking two fictional emails from 2022 and 2026](docs/screenshots/desktop-cream.png)](https://dugoiza.github.io/inbox-autopsy/)
+
+[See Graphite and phone screenshots](#screenshots)
+
 [**Explore 568 fictional emails in your browser**](https://dugoiza.github.io/inbox-autopsy/) · No installation or inbox access required.
 
 **Inbox Autopsy** is a skill for AI agents with access to authorized local files and Python. It turns your email archive into an interactive geological cross-section and can also run from the command line without AI. Each layer is a message. Follow a connection across years, then open the original emails to see how the story unfolded.
@@ -11,6 +15,18 @@
 [Watch the 32-second demo](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.0/walkthrough.mp4) · [Download the skill for AI agents](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.2/inbox-autopsy-v8.1.2.zip)
 
 **Start without your own mail:** open the browser demo, or extract the ZIP on Windows and double-click `TRY-DEMO.cmd` (Python 3.10+). It only reads the included fictional mailbox. See [Start here](START-HERE.md) for a copyable command and the MBOX workflow.
+
+## Screenshots
+
+All screenshots are from the public demo with fictional emails.
+
+**Desktop · Graphite**
+
+![Desktop in Graphite showing the same four-year connection](docs/screenshots/desktop-graphite.png)
+
+**Phone · Graphite overview and Cream connection details**
+
+<img src="docs/screenshots/phone-graphite.png" width="270" alt="Phone layout in Graphite with the archive overview"> <img src="docs/screenshots/phone-cream-connections.png" width="270" alt="Phone layout in Cream with two related fictional emails">
 
 ## How it started
 
@@ -156,6 +172,8 @@ Headings use [Tenor Sans](https://github.com/google/fonts/tree/main/ofl/tenorsan
 ## Археология знаний · Русский
 
 <a name="russian"></a>
+
+[Скриншоты демо: ПК и телефон](#screenshots)
 
 **Русский** · [English](#english) · Автор — [Dugoiza](https://github.com/Dugoiza)
 
