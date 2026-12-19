@@ -8,7 +8,9 @@
 
 **Inbox Autopsy** is a skill for AI agents with access to authorized local files and Python. It turns your email archive into an interactive geological cross-section and can also run from the command line without AI. Each layer is a message. Follow a connection across years, then open the original emails to see how the story unfolded.
 
-[Watch the 32-second demo](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.0/walkthrough.mp4) · [Download the skill for AI agents](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.1/inbox-autopsy-v8.1.1.zip)
+[Watch the 32-second demo](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.0/walkthrough.mp4) · [Download the skill for AI agents](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.2/inbox-autopsy-v8.1.2.zip)
+
+**Start without your own mail:** open the browser demo, or extract the ZIP on Windows and double-click `TRY-DEMO.cmd` (Python 3.10+). It only reads the included fictional mailbox. See [Start here](START-HERE.md) for a copyable command and the MBOX workflow.
 
 ## How it started
 
@@ -36,7 +38,7 @@ Switch between Graphite and Cream with the half-filled circle near the date rang
 
 ## Explore your archive
 
-[Download the ZIP](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.1/inbox-autopsy-v8.1.1.zip) and extract it to a separate folder. Give your AI agent the local `SKILL.md`, the path to an authorized MBOX export, and a private output folder. The agent needs local file and Python access; a chat without those tools cannot run the import itself.
+[Download the ZIP](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.2/inbox-autopsy-v8.1.2.zip) and extract it to a separate folder. Give your AI agent the local `SKILL.md`, the path to an authorized MBOX export, and a private output folder. The agent needs local file and Python access; a chat without those tools cannot run the import itself.
 
 Use your agent's skill installation flow if available. In Codex, for example, put the folder under `~/.codex/skills/` and invoke `$inbox-autopsy`. In other agents, use `SKILL.md` as task instructions.
 
@@ -171,6 +173,8 @@ Headings use [Tenor Sans](https://github.com/google/fonts/tree/main/ofl/tenorsan
 
 Так появилась «Археология знаний». Мне хотелось упростить разбор почты и сделать его немного красивее.
 
+**Начните без своей почты:** откройте демо в браузере или распакуйте ZIP и дважды щёлкните `TRY-DEMO.cmd` в Windows (нужен Python 3.10+). Команды и порядок импорта MBOX есть в [краткой инструкции](START-HERE.md#russian).
+
 ### Что меня удивило
 
 Первым делом я увидел, сколько квитанций пропустил. Вот, наверное, почему мне теперь банки не доверяют)))
@@ -183,7 +187,7 @@ Headings use [Tenor Sans](https://github.com/google/fonts/tree/main/ofl/tenorsan
 
 *Кадр из локального запуска в Microsoft Edge на Windows. Все 568 писем в демонстрации вымышлены.*
 
-[Смотреть короткое видео](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.0/walkthrough.mp4) · [Скачать скилл для ИИ-агентов](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.1/inbox-autopsy-v8.1.1.zip)
+[Смотреть короткое видео](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.0/walkthrough.mp4) · [Скачать скилл для ИИ-агентов](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.2/inbox-autopsy-v8.1.2.zip)
 
 #### Как из семинара вырос проект
 
@@ -195,7 +199,7 @@ Headings use [Tenor Sans](https://github.com/google/fonts/tree/main/ofl/tenorsan
 
 ### Разобрать свой архив
 
-Скачайте [ZIP со скиллом](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.1/inbox-autopsy-v8.1.1.zip) и распакуйте его в отдельную папку. Дайте вашему ИИ-агенту прочитать `SKILL.md`, укажите путь к разрешённому экспорту MBOX и отдельную приватную папку для результата. Агенту нужны права только на чтение выбранного архива и запуск локального Python; обычный чат без этих возможностей может дать инструкции, но не обработает файл сам.
+Скачайте [ZIP со скиллом](https://github.com/Dugoiza/inbox-autopsy/releases/download/v8.1.2/inbox-autopsy-v8.1.2.zip) и распакуйте его в отдельную папку. Дайте вашему ИИ-агенту прочитать `SKILL.md`, укажите путь к разрешённому экспорту MBOX и отдельную приватную папку для результата. Агенту нужны права только на чтение выбранного архива и запуск локального Python; обычный чат без этих возможностей может дать инструкции, но не обработает файл сам.
 
 Если ваш агент умеет устанавливать скиллы, используйте его собственный способ установки. Например, в Codex можно установить папку в `~/.codex/skills/` и вызвать `$inbox-autopsy`. В других агентах используйте `SKILL.md` как инструкцию для задачи.
 

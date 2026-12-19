@@ -1,5 +1,6 @@
 const install = el("install");
 el("try-skill").onclick = () => install.showModal();
+install.querySelector(".try-demo").onclick = () => install.close();
 install.addEventListener("keydown", event => event.stopPropagation());
 install.addEventListener("click", event => {
   if(event.target !== install) return;

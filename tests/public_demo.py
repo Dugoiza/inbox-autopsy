@@ -117,9 +117,10 @@ def check(browser, base, lang, w, h, full):
     page.locator("#try-skill").click()
     page.wait_for_selector("#install[open]")
     shot("install")
-    assert page.locator("#install .get").get_attribute("href").endswith("inbox-autopsy-v8.1.1.zip")
+    assert page.locator("#install .get").get_attribute("href").endswith("inbox-autopsy-v8.1.2.zip")
     assert page.locator("#install").evaluate("el=>el.scrollWidth<=el.clientWidth")
-    close()
+    page.locator("#install .try-demo").click()
+    page.wait_for_selector("#install[open]", state="detached")
     assert not page.locator("#install").is_visible()
     if full:
         page.locator("#switch").click()

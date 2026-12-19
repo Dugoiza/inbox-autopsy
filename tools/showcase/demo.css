@@ -69,3 +69,7 @@ a:focus-visible,#install button:focus-visible{outline:2px solid #ffe0a0;outline-
   #archive .archive-count-compact{display:inline}
   html:lang(ru) header:has(#try-skill) #date-picker{left:calc(var(--pad) + 115px)}
 }
+
+#install .try-demo{min-height:44px;padding:0 15px;border:1px solid var(--edge);border-radius:24px;color:var(--text);font-size:14px}
+#install .try-demo:hover{background:#ffffff12}
+:root[data-appearance=cream] #install .try-demo:hover{background:var(--wash)}

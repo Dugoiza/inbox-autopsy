@@ -1,6 +1,7 @@
 // The same vocabulary is available offline to the agent: node templates/studio/locale.js
 const studioEnglish = Object.fromEntries(`
 Настроить породы|Customize minerals
+Автоматические подсказки не подтверждают связь, оплату или срок. Сверяйте их по исходным письмам.|Automatic leads do not confirm a connection, payment or deadline. Check the original messages.
 Кремовая тема|Cream theme
 Коротко|In brief
 Кратко|In brief
@@ -335,7 +336,7 @@ function initStudioLocale() {
   const source = new WeakMap();
   const attributes = new WeakMap();
   const labels = ['title','aria-label','placeholder'];
-  const chrome = 'header,#rest,#filters,#help,#zoom,#selection-guide,#task,#multi,#period,#empty,#read,#detail-zoom,#eyebrow,#all-links,#replies,#distribution,.dr-tools,.dr-action,.dr-choice,.dr-marks,.dr-close,.dr-channel,#drawer h3,#drawer summary,#drawer[data-mode=archive] .dr-body,#drawer[data-mode=help] .dr-body,#drawer[data-mode=agent] .dr-found p,#drawer[data-mode=task] .dr-body>p,[data-i18n]';
+  const chrome = 'header,#rest,#filters,#help,#zoom,#selection-guide,#task,#multi,#period,#empty,#read,#detail-zoom,#eyebrow,#all-links,#replies,#distribution,.dr-tools,.dr-action,.dr-choice,.dr-marks,.dr-close,.dr-channel,#drawer h3,#drawer summary,#drawer[data-mode=archive] .dr-body,#drawer[data-mode=help] .dr-body,#drawer[data-mode=findings] .dr-body>p,#drawer[data-mode=agent] .dr-found p,#drawer[data-mode=task] .dr-body>p,[data-i18n]';
   const skip = '[data-original],script,style,textarea,select,blockquote,code,.dr-sender,.dr-compare,#excerpt,#linked strong,[data-group]';
   function languageMeta() {
     const lang = studioLanguage();

@@ -47,11 +47,12 @@ def format_terminal_brief(report: dict[str, object], html_path: Path, db_path: P
         f"Indexed messages : {totals.get('total_messages', 0)} ({meta.get('year_span', '-')})",
         f"Coverage         : {json.dumps(report.get('stratigraphy', {}).get('coverage', {}), ensure_ascii=False)}",
         f"5 Geological Veins: Detonators: {totals.get('detonators_count', 0)} | Knowledge & 03:00: {totals.get('knowledge_count', 0)} | Synchronicity: {totals.get('synchronicity_count', 0)} | Money: {totals.get('money_count', 0)} | Spam/Security: {totals.get('spam_count', 0)}",
-        f"Gold Veins (Risk): {money_str}",
+        f"Amounts to check : {money_str}",
         f"Chronotype       : {chrono.get('archetype', '-')} ({chrono.get('night_share_pct', 0)}% nocturnal | x{vc.get('night_multiplier', 1)} longer night letters)",
         f"Security Shield  : {sec.get('injection_attempts_blocked', 0)} message(s) flagged for possible AI instructions",
         "-" * 80,
-        "TOP STRATIGRAPHIC DISCOVERIES:",
+        "AUTOMATIC LEADS (not verified conclusions):",
+        "Check original messages before treating possible links, amounts or deadlines as facts.",
     ]
 
     for idx, f in enumerate(findings[:8], start=1):
@@ -59,7 +60,7 @@ def format_terminal_brief(report: dict[str, object], html_path: Path, db_path: P
         ev_list: list[dict[str, object]] = f.get("evidence", [])  # type: ignore[assignment]
         if ev_list:
             ev0 = ev_list[0]
-            lines.append(f"     Proof : {ev0['date_utc'][:10]} | ID {ev0['msg_key']} | {ev0['gmail_link']}")
+            lines.append(f"     Source : {ev0['date_utc'][:10]} | ID {ev0['msg_key']} | {ev0['gmail_link']}")
 
     lines.extend(
         [
