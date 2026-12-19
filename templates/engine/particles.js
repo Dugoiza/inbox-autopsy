@@ -93,8 +93,13 @@ function markCurrent(ctx,scene,power){
   if(x+width>limit){x=limit-width;y=p.y+21}
   if(y<9)y=p.y+18;
   if(y>scene.room-9)y=p.y-18;
-  ctx.globalAlpha=smooth(.3,.86,power);ctx.fillStyle="#fff0d0";
-  ctx.shadowColor="#07090d";ctx.shadowBlur=5;
+  ctx.globalAlpha=smooth(.3,.86,power);
+  if(document.documentElement.dataset.appearance==="cream"){
+    ctx.strokeStyle="#f4efe4";ctx.lineWidth=2.5;ctx.lineJoin="round";ctx.strokeText(text,x,y);
+    ctx.fillStyle="#62401c";
+  }else{
+    ctx.fillStyle="#fff0d0";ctx.shadowColor="#07090d";ctx.shadowBlur=5;
+  }
   ctx.fillText(text,x,y);
   pnt.text={x,y,right:x+width};
   ctx.restore();

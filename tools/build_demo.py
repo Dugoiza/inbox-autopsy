@@ -92,7 +92,7 @@ def build_page(studio, report, work, lang):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230d1014'/%3E%3Cpath d='M5 14 20 6 35 14 20 22Z M5 20 20 28 35 20 M5 26 20 34 35 26' stroke='%23ffe0a0' stroke-width='2' fill='none'/%3E%3C/svg%3E">"""
     switch = "../" if ru else "ru/"
     header = f"""<a id="switch" href="{switch}" lang="{'en' if ru else 'ru'}" aria-label="{'English' if ru else 'Русский'}">{'EN' if ru else 'RU'}</a>
-<button id="try-skill" aria-haspopup="dialog">{'Установить' if ru else 'Get the skill'} <span aria-hidden="true">↗</span></button>"""
+<button id="try-skill" aria-haspopup="dialog">{'Установить' if ru else 'Get the skill'} <span class="install-arrow" aria-hidden="true">↗</span><svg class="install-download" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></button>"""
     dialog = (WEB / (lang + ".html")).read_text(encoding="utf8").replace("@repo", REPO)
     css = (WEB / "demo.css").read_text(encoding="utf8")
     actions = (WEB / "demo.js").read_text(encoding="utf8")

@@ -1,0 +1,126 @@
+/* The rock keeps its original mineral colors in both viewing environments. */
+header #appearance {
+  flex:0 0 42px; width:42px; height:42px; min-height:42px;
+  color:var(--secondary); border:1px solid var(--edge);
+}
+header #appearance svg { width:18px; height:18px; }
+header #appearance:hover { color:var(--text); background:var(--edge); }
+header #appearance[aria-pressed=true] { color:var(--gold); background:var(--wash); }
+
+:root[data-appearance=cream] {
+  color-scheme:light;
+  --bg:#f4efe4;
+  --text:#272119;
+  --secondary:#4e4234;
+  --muted:#665644;
+  --edge:#ccbfa9;
+  --surface:#fffaf0;
+  --wash:#eae0cf;
+  --gold:#78501e;
+  --accent:var(--gold);
+  --focus:#765019;
+}
+:root[data-appearance=cream] ::selection { background:#dec89b; color:var(--text); }
+:root[data-appearance=cream] :focus-visible { outline-color:var(--focus); }
+:root[data-appearance=cream] #ambience {
+  background:radial-gradient(ellipse 42% 60% at 33% 56%,#c9b79766,transparent 98%);
+}
+:root[data-appearance=cream] :is(#date-picker,#filters button,#zoom button,#finder,#finder svg,#help,#scale-label,#story #nearby,#detail-zoom,#distribution span) {
+  color:var(--secondary);
+}
+:root[data-appearance=cream] :is(header button,#filters button,#zoom button,#tools button,#help,#fold,#edit-rocks):hover,
+:root[data-appearance=cream] :is(#filters,#zoom) button[aria-pressed=true],
+:root[data-appearance=cream] #tools #multi[aria-pressed=true] {
+  color:var(--text); background:var(--wash); border-color:var(--edge);
+}
+:root[data-appearance=cream] #finder,
+:root[data-appearance=cream] #zoom,
+:root[data-appearance=cream] #findings,
+:root[data-appearance=cream] #peek,
+:root[data-appearance=cream] #selection-guide {
+  color:var(--text); background:var(--surface); border-color:var(--edge);
+}
+:root[data-appearance=cream] #finder:hover,
+:root[data-appearance=cream] header #findings:is(:hover,:active,[aria-expanded=true]) {
+  color:var(--text); background:var(--wash); border-color:var(--edge);
+}
+:root[data-appearance=cream] #findings span,
+:root[data-appearance=cream] header #findings:is(:hover,:active,[aria-expanded=true]) span,
+:root[data-appearance=cream] #search::placeholder { color:var(--muted); }
+:root[data-appearance=cream] #search { color:var(--text); }
+:root[data-appearance=cream] #timeline button {
+  color:#fff9eb; text-shadow:0 1px 3px #241d17,0 1px 7px #241d17;
+}
+:root[data-appearance=cream] #timeline button[aria-pressed=true]::before { background:#efcf94; box-shadow:none; }
+:root[data-appearance=cream] #period {
+  color:#fff9eb; text-shadow:0 1px 3px #241d17,0 1px 7px #241d17;
+}
+:root[data-appearance=cream] #period.indexed::after { color:currentColor; }
+:root[data-appearance=cream] #story #read,
+:root[data-appearance=cream] #drawer .dr-primary,
+:root[data-appearance=cream] #drawer .mr-action,
+:root[data-appearance=cream] #drawer .rock-editor button[type=submit],
+:root[data-appearance=cream] #try-skill,
+:root[data-appearance=cream] #install .get {
+  color:#fffaf0; background:#3c2c1e;
+}
+:root[data-appearance=cream] #story #read:hover,
+:root[data-appearance=cream] #drawer .mr-action:hover,
+:root[data-appearance=cream] #try-skill:hover,
+:root[data-appearance=cream] #install .get:hover { background:#5a402a; }
+:root[data-appearance=cream] #story :is(#linked,#all-links,#detail-zoom),
+:root[data-appearance=cream] #story #linked :is(span,strong),
+:root[data-appearance=cream] #story #all-links::after,
+:root[data-appearance=cream] #drawer :is(.dr-reason,.dr-discovery small,.dr-source,.mr-more),
+:root[data-appearance=cream] #story #resume { color:var(--gold); }
+:root[data-appearance=cream] #story #excerpt,
+:root[data-appearance=cream] #story:not(.reviewed) #excerpt[data-brief],
+:root[data-appearance=cream] #story #excerpt[data-caption]::before,
+:root[data-appearance=cream] #rest #resume,
+:root[data-appearance=cream] #drawer :is(.dr-proof,.dr-fragment,.dr-compare,.dr-translation,.mr-caption,.mr-status,.mr-arrow),
+:root[data-appearance=cream] #drawer[data-mode=relations] .dr-row small:first-of-type,
+:root[data-appearance=cream] #drawer .rock-editor label>span,
+:root[data-appearance=cream] #drawer h3 { color:var(--secondary); }
+:root[data-appearance=cream] #drawer,
+:root[data-appearance=cream] #install {
+  color:var(--text); background:var(--surface); border-color:var(--edge);
+  box-shadow:0 20px 55px #4f391e29;
+  scrollbar-color:#ab9373 transparent;
+}
+:root[data-appearance=cream] #drawer :is(.dr-tools,.dr-copy) { background:var(--surface); box-shadow:none; }
+:root[data-appearance=cream] #drawer :is(.dr-close:hover,.dr-choice[aria-pressed=true],.dr-action:not(.dr-primary):hover,.dr-checkrow:hover,.dr-checkrow:focus-within),
+:root[data-appearance=cream] #install form button:hover { color:var(--text); background:var(--wash); }
+:root[data-appearance=cream] #drawer :is(.dr-row,.dr-channel,.dr-checkrow) { border-color:var(--edge); }
+:root[data-appearance=cream] #drawer :is(.dr-context,.dr-selection .dr-extract,.mr-short,.mr-text),
+:root[data-appearance=cream] #drawer[data-mode=letter] :is(.dr-sender,blockquote),
+:root[data-appearance=cream] #install form button { color:var(--text); }
+:root[data-appearance=cream] #drawer :is(.dr-row:hover span,.dr-row[aria-current] span,.dr-row[aria-current] small,.mr-more:hover) { color:var(--gold); }
+:root[data-appearance=cream] #drawer :is(.mr-tools select,input,textarea,.studio-language-row select,.rock-editor select,.rock-editor button:not([type=submit])) {
+  color:var(--text); background:var(--wash); border-color:var(--edge); color-scheme:light;
+}
+:root[data-appearance=cream] #drawer input[type=checkbox] { accent-color:var(--gold); }
+:root[data-appearance=cream] #drawer .dr-number { color:#315d49; }
+:root[data-appearance=cream] #drawer mark { color:#4b3316; background:#eed49b; }
+:root[data-appearance=cream] #install::backdrop { background:#3a2a1861; }
+@media(max-width:760px){
+  header #appearance { position:absolute; top:43px; right:var(--pad); width:34px; min-height:28px; height:28px; }
+  header #appearance svg { width:16px; height:16px; }
+  header:has(#try-skill) #appearance { right:calc(var(--pad) + 43px); }
+  header:has(#try-skill) #findings { width:36px; min-width:36px; font-size:0; gap:0; padding:0; }
+  header:has(#try-skill) #findings svg { width:16px; height:16px; }
+}
+@media(max-width:360px){
+  header:has(#try-skill) #archive { max-width:110px; white-space:normal; line-height:1.04; }
+  html:lang(ru) header:has(#try-skill) #date-picker { left:calc(var(--pad) + 127px); }
+}
+@media(min-width:761px) and (max-width:970px){
+  header #appearance { flex-basis:36px; width:36px; min-height:36px; height:36px; }
+}
+
+
+:root[data-appearance=cream] #first-look{color:var(--text);background:var(--surface);border-color:var(--edge)}
+:root[data-appearance=cream] #first-look::backdrop{background:#3a2a1861}
+:root[data-appearance=cream] #first-look :is(p,.setup-cards small){color:var(--secondary)}
+:root[data-appearance=cream] #first-look .setup-kicker{color:var(--gold)}
+:root[data-appearance=cream] #first-look :is(button,#setup-task){color:var(--text);background:var(--wash);border-color:var(--edge)}
+:root[data-appearance=cream] #first-look button:is(:hover,:focus-visible,[aria-pressed=true]){outline-color:var(--focus)}

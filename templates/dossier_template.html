@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; worker-src blob:; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Археология знаний</title>
+<script>
+try {
+  if (localStorage.getItem("inbox-autopsy-appearance") === "cream")
+    document.documentElement.dataset.appearance = "cream";
+} catch (_) {}
+</script>
 <style>__CSS__
 #first-look{border:1px solid #534a42;color:#efebe6;background:#141719;width:min(760px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border-radius:22px;padding:clamp(18px,4vw,36px);box-shadow:0 40px 110px #000b}
 #first-look::backdrop{background:#09090bd4} #first-look h2{margin:8px 0;font-weight:650;font-size:clamp(23px,5vw,36px);line-height:1.12}
@@ -25,6 +31,7 @@
   <h1><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 12 16 4Q18 3 20 4L34 12 20 20Q18 21 16 20Z M2 18 16 26Q18 27 20 26L34 18 M2 24 16 32Q18 33 20 32L34 24"/></svg>Археология знаний</h1>
   <button id="archive" aria-label="Об архиве и находки"></button>
   <button id="date-picker" aria-label="Выбрать год" title="Выбрать год"></button>
+  <button id="appearance" type="button" aria-label="Кремовая тема" title="Кремовая тема" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor" stroke="none"/></svg></button>
   <button id="findings" aria-label="Находки" title="Показать находки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 6-5h8l4 7-7 10H8L3 8Zm0 0 11 3 7-1M9 3l5 8v9M17 3l-3 8"/></svg>Находки<span></span></button>
   <button id="privacy" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.2"/><path class="slash" d="M3 3 21 21"/></svg><span>Скрыть личное</span></button>
 </header>
@@ -98,6 +105,7 @@ const SPECIMENS = __STONE_KEYS__;
 __ENGINE__
 __STUDIO__
 startStudio();
+initStudioAppearance();
 initStudioLocale();
 initFirstLook();
 })();

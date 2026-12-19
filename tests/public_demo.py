@@ -54,6 +54,29 @@ def check(browser, base, lang, w, h, full):
         for other, r in rects[:i]:
             assert (min(rect["right"], r["right"]) - max(rect["left"], r["left"]) < 1 or
                     min(rect["bottom"], r["bottom"]) - max(rect["top"], r["top"]) < 1), (tag, key, other, rects)
+    if base != LIVE:
+        theme = page.locator("#appearance")
+        assert theme.get_attribute("aria-pressed") == "false"
+        assert theme.get_attribute("aria-label") == ("Cream theme" if lang == "en" else "Кремовая тема")
+        original = page.locator("#headline").inner_text()
+        dark = page.locator("body").evaluate("el => getComputedStyle(el).backgroundColor")
+        theme.focus()
+        page.keyboard.press("Space")
+        assert theme.get_attribute("aria-pressed") == "true"
+        assert page.locator("html").get_attribute("data-appearance") == "cream"
+        assert page.locator("#headline").inner_text() == original
+        assert page.locator("body").evaluate("el => getComputedStyle(el).backgroundColor") == "rgb(244, 239, 228)"
+        assert page.locator("#excerpt").evaluate("el => getComputedStyle(el).color") == "rgb(78, 66, 52)"
+        theme.blur()
+        page.wait_for_timeout(450)
+        shot("cream")
+        page.reload(wait_until="domcontentloaded",timeout=60000)
+        assert theme.get_attribute("aria-pressed") == "true"
+        assert page.locator("html").get_attribute("data-appearance") == "cream"
+        if not full:
+            theme.click()
+            assert theme.get_attribute("aria-pressed") == "false"
+            assert page.locator("body").evaluate("el => getComputedStyle(el).backgroundColor") == dark
     if full:
         page.locator("#all-links").click()
         page.wait_for_selector("#drawer blockquote")
@@ -102,6 +125,12 @@ def check(browser, base, lang, w, h, full):
         page.locator("#switch").click()
         page.wait_for_url(base + ("ru/" if lang == "en" else ""))
         assert page.locator("html").get_attribute("lang") != lang
+        if base != LIVE:
+            assert page.locator("#appearance").get_attribute("aria-pressed") == "true"
+            assert page.locator("html").get_attribute("data-appearance") == "cream"
+            page.locator("#appearance").click()
+            assert page.locator("html").get_attribute("data-appearance") is None
+            assert page.locator("body").evaluate("el => getComputedStyle(el).backgroundColor") == dark
     assert not errors, errors
     page.close()
     print(tag, "PASS", flush=True)
@@ -117,7 +146,7 @@ def main():
         browser = pw.chromium.launch(channel="msedge")
         failed = []
         for case in [("en", 1440, 900, True), ("ru", 390, 844, True),
-                     ("ru", 320, 720, False), ("ru", 768, 920, False)]:
+                     ("ru", 320, 720, False), ("en", 390, 844, True), ("en", 320, 720, False), ("ru", 768, 920, False)]:
             try:
                 check(browser, base, *case)
             except Exception as e:

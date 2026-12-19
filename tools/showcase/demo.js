@@ -16,4 +16,13 @@ home.setAttribute("aria-label", english ? "Return to the first discovery" : "К 
 const heading = document.querySelector("header h1");
 home.append(...heading.childNodes);
 heading.append(home);
-el("archive").textContent = english ? "568 fictional emails" : "568 вымышленных писем";
+const archiveLabel = el("archive");
+const regularCount = document.createElement("span"),compactCount = document.createElement("span");
+const archiveCount = english ? "568 fictional emails" : "568 вымышленных писем";
+regularCount.className = "archive-count-regular";
+regularCount.textContent = archiveCount;
+compactCount.className = "archive-count-compact";
+compactCount.textContent = english ? "568 emails" : "568 писем";
+compactCount.setAttribute("aria-hidden", "true");
+archiveLabel.setAttribute("aria-label", archiveCount);
+archiveLabel.replaceChildren(regularCount, compactCount);

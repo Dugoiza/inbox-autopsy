@@ -121,7 +121,7 @@ def studio_payload(report: dict) -> dict:
 def assemble_studio(template: str, root: Path) -> str:
     def sources(folder: str, suffix: str) -> str:
         files = (root / folder).glob("*." + suffix)
-        order = {"locale.js": -1, "minerals.css": 1, "locale.css": 2}
+        order = {"locale.js": -1, "minerals.css": 1, "appearance.css": 3, "mobile.css": 4, "locale.css": 2}
         return "\n".join(path.read_text(encoding="utf-8")
                          for path in sorted(files, key=lambda p: (order.get(p.name, 0), p.name)))
 

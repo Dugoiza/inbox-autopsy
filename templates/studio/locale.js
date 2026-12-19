@@ -1,6 +1,7 @@
 // The same vocabulary is available offline to the agent: node templates/studio/locale.js
 const studioEnglish = Object.fromEntries(`
 Настроить породы|Customize minerals
+Кремовая тема|Cream theme
 Коротко|In brief
 Кратко|In brief
 Видна только тема письма.|Only the subject is available.
@@ -401,7 +402,7 @@ function initStudioLocale() {
     caption.textContent=studioT('Язык интерфейса');
     const select=document.createElement('select');
     select.id='studio-language';
-    for (const lang of new Set([...studioDictionaries.keys(),'ru','en'])) {
+    for (const lang of new Set(['en','ru',...studioDictionaries.keys()])) {
       const opt=document.createElement('option');
       opt.value=lang;
       opt.textContent=new Intl.DisplayNames([lang],{type:'language'}).of(lang);
